@@ -4,58 +4,159 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title translate="no">Zethron Client - Giriş Yap</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Goldman&family=Quantico:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Quantico:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/icon.png">
     <style>
-        .auth-container {
-            display: flex;
-            min-height: 100vh;
-            background: #020309;
-        }
-        .auth-banner-side {
+        /* Bu sayfaya özel tam ekran split layout stilleri */
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #000; font-family: 'Quantico', sans-serif; }
+        
+        .split-container { display: flex; width: 100vw; height: 100vh; }
+
+        /* Sol Bölüm: Senin hazırladığın 963x1079 oranlı görsel alanı */
+        .split-image-side {
             flex: 1;
-            background: linear-gradient(135px, rgba(5,8,22,0.85), rgba(0,0,0,0.5)), url('../assets/bg.jpg');
+            background: linear-gradient(135px, rgba(5, 8, 22, 0.4), rgba(0, 0, 0, 0.7)), url('../assets/bogo.png');
             background-size: cover;
             background-position: center;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 40px;
-            border-right: 2px solid #3b82f6;
+            position: relative;
         }
-        @media (max-width: 768px) { .auth-banner-side { display: none; } }
-        
-        .auth-form-side {
-            width: 500px;
+
+        .split-image-side .branding { text-align: center; z-index: 2; }
+        .split-image-side h1 { font-size: 54px; margin: 0; color: #fff; letter-spacing: 3px; filter: drop-shadow(0 0 10px #3b82f6); }
+        .split-image-side p { color: #3b82f6; font-size: 18px; font-weight: bold; margin-top: 10px; }
+
+        /* Sağ Bölüm: 962x1079 oranlı saf siyah form alanı */
+        .split-form-side {
+            flex: 1;
+            background: #000000;
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #000000;
-            padding: 40px;
+            padding: 60px;
+            position: relative;
         }
-        .auth-card { width: 100%; max-width: 380px; }
+
+        .auth-wrapper { width: 100%; max-width: 420px; }
+        .auth-wrapper h2 { font-size: 38px; color: white; margin-bottom: 10px; }
+        .auth-wrapper .subtitle { color: #888; margin-bottom: 35px; font-size: 15px; }
+
+        .input-group { margin-bottom: 25px; position: relative; }
+        .input-group label { display: block; color: #aaa; font-size: 13px; margin-bottom: 8px; font-weight: bold; }
+        
+        .input-group input {
+            width: 100%; background: #111; border: 1px solid #222; padding: 15px; 
+            border-radius: 8px; color: white; font-size: 15px; font-family: 'Quantico', sans-serif;
+            transition: 0.3s;
+        }
+        .input-group input:focus { border-color: #3b82f6; box-shadow: 0 0 10px rgba(59, 130, 246, 0.3); outline: none; }
+
+        .submit-btn {
+            width: 100%; background: #0284c7; color: white; border: none; padding: 16px;
+            border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer;
+            transition: 0.3s; font-family: 'Quantico', sans-serif; margin-top: 10px;
+        }
+        .submit-btn:hover { background: #3b82f6; box-shadow: 0 0 15px #3b82f6; }
+
+        .switch-page { color: #666; margin-top: 25px; text-align: center; font-size: 14px; }
+        .switch-page a { color: #3b82f6; text-decoration: none; font-weight: bold; }
+
+        .back-home { position: absolute; top: 40px; right: 40px; color: #aaa; text-decoration: none; border: 1px solid #333; padding: 8px 16px; border-radius: 20px; font-size: 13px; transition: 0.3s; }
+        .back-home:hover { border-color: white; color: white; }
+
+        /* Üst Bildirim Kutusu Stili */
+        .alert-toast {
+            position: fixed; top: -100px; left: 50%; transform: translateX(-50%);
+            background: #10b981; color: white; padding: 15px 40px; border-radius: 30px;
+            font-weight: bold; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 1000;
+        }
+        .alert-toast.show { top: 40px; }
+        .alert-toast.error { background: #ef4444; }
+
+        @media (max-width: 900px) { .split-image-side { display: none; } }
     </style>
 </head>
 <body>
-    <div class="auth-container">
-        <div class="auth-card">
-            <h2>Giriş Yap</h2>
-            <form id="login-form">
-                <div class="input-group">
-                    <input type="email" id="login-email" placeholder="E-posta Adresi" required>
-                </div>
-                <div class="input-group">
-                    <input type="password" id="login-password" placeholder="Şifre" required>
-                </div>
-                <button type="submit" class="auth-btn">Oturum Aç</button>
-            </form>
-            <p>Hesabın yok mu? <a href="register.html">Kayıt Ol</a></p>
+
+    <div id="toast" class="alert-toast">Giriş Başarılı!</div>
+
+    <div class="split-container">
+        <div class="split-image-side">
+            <div class="branding">
+                <h1 translate="no">ZETHRON</h1>
+                <p>MMORPG & LAUNCHER EXPERIENCE</p>
+            </div>
+        </div>
+
+        <div class="split-form-side">
+            <a href="../index.html" class="back-home">Ana sayfaya geri dön</a>
+            
+            <div class="auth-wrapper">
+                <h2>Giriş Yap</h2>
+                <p class="subtitle">Hesabınıza erişmek için oturum açın.</p>
+                
+                <form id="login-form">
+                    <div class="input-group">
+                        <label>E-POSTA</label>
+                        <input type="email" id="login-email" placeholder="E-posta adresinizi girin" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>ŞİFRE</label>
+                        <input type="password" id="login-password" placeholder="••••••••" required>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Giriş Yap</button>
+                </form>
+                
+                <p class="switch-page">Hesabın yok mu? <a href="register.html">Kayıt Ol</a></p>
+            </div>
         </div>
     </div>
 
-    <script type="module" src="auth.js"></script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        
+        const firebaseConfig = {
+            apiKey: "AIzaSyAO5GcRw3enTiLHEF4V39sOEAsD6NAUjdU",
+            authDomain: "zethron.firebaseapp.com",
+            projectId: "zethron",
+            appId: "1:488130546274:web:9fa33404dd7ed562055f3b"
+        }
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        const toast = document.getElementById("toast");
+
+        document.getElementById("login-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const email = document.getElementById("login-email").value;
+            const password = document.getElementById("login-password").value;
+
+            signInWithEmailAndPassword(auth, email, password)
+                .then((userCredential) => {
+                    // Başarılı bildirimini göster
+                    toast.innerText = "Giriş Başarılı! Yönlendiriliyorsunuz...";
+                    toast.classList.remove("error");
+                    toast.classList.add("show");
+
+                    // Üst kutu açıldıktan hemen sonra main.html'e siber geçiş yap
+                    setTimeout(() => {
+                        window.location.href = "../main.html";
+                    }, 1200);
+                })
+                .catch((error) => {
+                    toast.innerText = "Hata: " + error.message;
+                    toast.classList.add("error", "show");
+                    setTimeout(() => toast.classList.remove("show"), 3000);
+                });
+        });
+    </script>
 </body>
 </html>
