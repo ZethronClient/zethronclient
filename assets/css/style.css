@@ -202,7 +202,7 @@ button{
 .features{
     padding:120px 80px;
     text-align:center;
-    background:linear-gradient(to top, #070220, #050816);
+    background: #020309;
 }
 
 .features h2{
@@ -226,6 +226,7 @@ button{
     justify-content:center;
     gap:30px;
     flex-wrap:wrap;
+    background: #020309;
 }
 
 .card{
@@ -260,13 +261,11 @@ button{
 .launcher-preview{
     padding:100px 50px;
     text-align:center;
-    background: linear-gradient(to top, black, #00051d);
 }
 
 /* Launcher Önizleme Alanı Genel Ayarları */
 .launcher-preview {
     padding: 120px 70px;
-    background: linear-gradient(to top, black, #00051d);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -401,3 +400,53 @@ footer{
     background: black;
     filter: drop-shadow(0 0 10px #ffffff4f);
 }
+
+.dashboard-container { padding: 350px 50px 50px 50px; display: flex; justify-content: center; }
+        
+        /* Sağ Üst Kullanıcı Butonu */
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 5px 15px;
+            border-radius: 25px;
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            margin-top: 0px;
+        }
+        .user-menu img { width: 32px; height: 32px; border-radius: 4px; }
+        .user-name { color: white; font-weight: bold; }
+        .logout-btn { color: #ff4444; cursor: pointer; font-size: 13px; text-decoration: none; margin-left: 10px; }
+
+        /* Profil Kartı Tasarımı (Attığın resimlerdeki gibi geniş ve modern) */
+        .profile-card {
+            width: 100%;
+            max-width: 1000px;
+            background: #000000;
+            border: 2px solid #3b82f6;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 0 40px rgba(59, 130, 246, 0.2);
+            margin-bottom: 140px;
+            margin-top: -120px;
+        }
+        .profile-header { display: flex; align-items: center; gap: 30px; border-bottom: 1px solid #1e293b; padding-bottom: 25px; }
+        .big-avatar { width: 96px; height: 96px; border-radius: 10px; border: 2px solid white; }
+        .profile-info h2 { font-size: 36px; color: white; margin-bottom: 5px; }
+        .profile-info span { color: #3b82f6; font-weight: bold; background: rgba(59, 130, 246, 0.1); padding: 3px 10px; border-radius: 5px; }
+
+        /* Skin Yükleme Bölümü */
+        .skin-section { margin-top: 35px; display: flex; gap: 40px; flex-wrap: wrap; }
+        .skin-preview-box { width: 200px; height: 280px; background: #111; border-radius: 15px; border: 1px dashed #3b82f6; display: flex; align-items: center; justify-content: center; color: #666; }
+        .skin-preview-box img { max-width: 100%; max-height: 100%; display: none; }
+        .skin-upload-box { flex: 1; min-width: 300px; }
+        .skin-upload-box h3 { font-size: 24px; margin-bottom: 15px; }
+        .skin-upload-box p { color: #a3a3a3; line-height: 1.6; margin-bottom: 20px; }
+        
+        .file-input-label {
+            background: #3b82f6; color: white; padding: 15px 30px; border-radius: 10px;
+            font-weight: bold; cursor: pointer; display: inline-block; transition: 0.3s;
+        }
+        .file-input-label:hover { background: white; color: black; box-shadow: 0 0 15px white; }
+        input[type="file"] { display: none; }
+    
