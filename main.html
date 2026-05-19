@@ -247,12 +247,42 @@ seçilebilen oyun sürümleri ve diğer Clientlerdeki gibi muhteşem koyu temal�
             }
         });
 
-        // Çıkış Butonu Fonksiyonu
-        document.getElementById("logout-trigger").addEventListener("click", () => {
-            signOut(auth).then(() => { window.location.href = "index.html"; });
+        import { getAuth, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+        const auth = getAuth();
+
+        const logoutModal = document.getElementById("logout-modal");
+        const cancelLogoutBtn = document.getElementById("cancel-logout-btn");
+        const confirmLogoutBtn = document.getElementById("confirm-logout-btn");
+        const navbarLogoutBtn = document.getElementById("navbar-logout-btn");
+        
+        if(navbarLogoutBtn) {
+            navbarLogoutBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            logoutModal.classList.add("show");
+            });
+        }
+        
+
+        cancelLogoutBtn.addEventListener("click", () => {
+            logoutModal.classList.remove("show");
+        });
+        
+        logoutModal.addEventListener("click", (e) => {
+            if(e.target === logoutModal) {
+                logoutModal.classList.remove("remove");
+            }
         });
 
-        // Görsel Skin Önizleme Motoru
+        confirmLogoutBtn.addEventListener("click", () => {
+            signOut(auth).then(() => {
+                window.location.href = "index.html";
+  
+            }).catch((error) => {
+                alert("Çıkış yapılırken bir hata oluştu: " + error.message);
+            });
+        });
+        
         document.getElementById("skin-file-picker").addEventListener("change", function(e) {
             const file = e.target.files[0];
             if (file) {
