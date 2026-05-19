@@ -4,27 +4,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title translate="no">Zethron Client - Kayıt Ol</title>
+    <link rel="icon" type="image/png" href="../assets/icon.png">
     <link href="https://fonts.googleapis.com/css2?family=Quantico:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/style.css">
-    <link rel="icon" type="image/png" href="assets/icon.png">
     <style>
         body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #000; font-family: 'Quantico', sans-serif; }
         .split-container { display: flex; width: 100vw; height: 100vh; }
 
-        /* Sol Bölüm */
+        /* Sol Bölüm: bogog.png Resim Alanı */
         .split-image-side {
             flex: 1;
-            background: linear-gradient(135px, rgba(5, 8, 22, 0.4), rgba(0, 0, 0, 0.7)), url('../assets/bogo.png);
-            background-size: cover;
-            background-position: center;
+            position: relative;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
+            overflow: hidden;
         }
-        .split-image-side .branding { text-align: center; }
-        .split-image-side h1 { font-size: 54px; margin: 0; color: #fff; letter-spacing: 3px; filter: drop-shadow(0 0 10px #3b82f6); }
-        .split-image-side p { color: #3b82f6; font-size: 18px; font-weight: bold; margin-top: 10px; }
+        .split-image-side .bg-img {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; z-index: 1;
+        }
+        .split-image-side .overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(5, 8, 22, 0.4), rgba(0, 0, 0, 0.7));
+            z-index: 2;
+        }
 
         /* Sağ Bölüm */
         .split-form-side {
@@ -35,25 +42,37 @@
             align-items: center;
             padding: 60px;
             position: relative;
+            z-index: 4;
         }
 
         .auth-wrapper { width: 100%; max-width: 420px; }
-        .auth-wrapper h2 { font-size: 38px; color: white; margin-bottom: 10px; }
-        .auth-wrapper .subtitle { color: #888; margin-bottom: 30px; font-size: 15px; }
+        .auth-wrapper h2 { font-size: 38px; color: white; margin-bottom: 10px; width: 100%; text-align: left; }
+        .auth-wrapper .subtitle { color: #888; margin-bottom: 30px; font-size: 15px; width: 100%; text-align: left; }
 
-        .input-group { margin-bottom: 20px; }
+        .input-group { margin-bottom: 18px; }
         .input-group label { display: block; color: #aaa; font-size: 13px; margin-bottom: 8px; font-weight: bold; }
-        .input-group input {
+        
+        .input-wrapper { position: relative; display: flex; align-items: center; }
+        .input-wrapper input {
             width: 100%; background: #111; border: 1px solid #222; padding: 14px; 
-            border-radius: 8px; color: white; font-size: 15px; font-family: 'Quantico', sans-serif;
-            transition: 0.3s;
+            padding-right: 50px; border-radius: 8px; color: white; font-size: 15px; 
+            font-family: 'Quantico', sans-serif; transition: 0.3s;
         }
-        .input-group input:focus { border-color: #3b82f6; box-shadow: 0 0 10px rgba(59, 130, 246, 0.3); outline: none; }
+        .input-wrapper input:focus { border-color: #3b82f6; box-shadow: 0 0 10px rgba(59, 130, 246, 0.3); outline: none; }
 
+        .toggle-password {
+            position: absolute; right: 15px; background: none; border: none; 
+            color: #666; cursor: pointer; font-size: 18px; padding: 0; margin: 0; 
+            width: auto; height: auto; transition: 0.3s; z-index: 5;
+        }
+        .toggle-password:hover { color: #3b82f6; }
+
+        /* Buton Boyutu Üst Metin Genişliği ile Tam Eşitlendi */
         .submit-btn {
             width: 100%; background: #0284c7; color: white; border: none; padding: 16px;
             border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer;
             transition: 0.3s; font-family: 'Quantico', sans-serif; margin-top: 10px;
+            box-sizing: border-box;
         }
         .submit-btn:hover { background: #3b82f6; box-shadow: 0 0 15px #3b82f6; }
 
@@ -62,6 +81,11 @@
 
         .back-home { position: absolute; top: 40px; right: 40px; color: #aaa; text-decoration: none; border: 1px solid #333; padding: 8px 16px; border-radius: 20px; font-size: 13px; }
         
+        .copyright-text {
+            position: absolute; bottom: 20px; right: 40px; color: #444; 
+            font-size: 13px; letter-spacing: 1px; font-weight: bold; pointer-events: none;
+        }
+
         .alert-toast {
             position: fixed; top: -100px; left: 50%; transform: translateX(-50%);
             background: #10b981; color: white; padding: 15px 40px; border-radius: 30px;
@@ -80,10 +104,8 @@
 
     <div class="split-container">
         <div class="split-image-side">
-            <div class="branding">
-                <h1 translate="no">ZETHRON</h1>
-                <p>MMORPG & LAUNCHER EXPERIENCE</p>
-            </div>
+            <img src="../assets/bogog.png" class="bg-img" alt="Zethron Dev">
+            <div class="overlay"></div>
         </div>
 
         <div class="split-form-side">
@@ -96,17 +118,32 @@
                 <form id="register-form">
                     <div class="input-group">
                         <label>KULLANICI ADI</label>
-                        <input type="text" id="register-username" placeholder="Oyuncu adınızı yazın" required>
+                        <div class="input-wrapper">
+                            <input type="text" id="register-username" placeholder="Oyuncu adınızı yazın" required>
+                        </div>
                     </div>
 
                     <div class="input-group">
                         <label>E-POSTA</label>
-                        <input type="email" id="register-email" placeholder="E-posta adresinizi girin" required>
+                        <div class="input-wrapper">
+                            <input type="email" id="register-email" placeholder="E-posta adresinizi girin" required>
+                        </div>
                     </div>
                     
                     <div class="input-group">
                         <label>ŞİFRE</label>
-                        <input type="password" id="register-password" placeholder="En az 6 haneli şifre" required>
+                        <div class="input-wrapper">
+                            <input type="password" id="register-password" placeholder="6-10 haneli şifre" required>
+                            <button type="button" class="toggle-password" onclick="togglePass('register-password')">👁</button>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>ŞİFREYİ DOĞRULA</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="register-password-confirm" placeholder="Şifrenizi tekrar yazın" required>
+                            <button type="button" class="toggle-password" onclick="togglePass('register-password-confirm')">👁</button>
+                        </div>
                     </div>
                     
                     <button type="submit" class="submit-btn">Kayıt Ol</button>
@@ -114,6 +151,8 @@
                 
                 <p class="switch-page">Zaten üye misiniz? <a href="login.html">Giriş Yap</a></p>
             </div>
+
+            <div class="copyright-text">© 2026 Zethron Client</div>
         </div>
     </div>
 
@@ -121,15 +160,9 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAuth, createUserWithEmailAndPassword, updateProfile } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyAO5GcRw3enTiLHEF4V39sOEAsD6NAUjdU",
-            authDomain: "zethron.firebaseapp.com",
-            projectId: "zethron",
-            appId: "1:488130546274:web:9fa33404dd7ed562055f3b"
-        };
+        const firebaseConfig = { apiKey: "AIzaSyAO5GcRw3enTiLHEF4V39sOEAsD6NAUjdU", authDomain: "zethron.firebaseapp.com", projectId: "zethron", appId: "1:488130546274:web:9fa33404dd7ed562055f3b" };
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
-
         const toast = document.getElementById("toast");
 
         document.getElementById("register-form").addEventListener("submit", (e) => {
@@ -137,26 +170,52 @@
             const username = document.getElementById("register-username").value;
             const email = document.getElementById("register-email").value;
             const password = document.getElementById("register-password").value;
+            const passwordConfirm = document.getElementById("register-password-confirm").value;
+
+            // 1. KURAL: Kullanıcı adı uzunluk kontrolü (En az 5 karakter)
+            if(username.length < 5) {
+                showToast("Kullanıcı adı en az 5 haneli olmalıdır!", true);
+                return;
+            }
+
+            // 2. KURAL: Şifre uzunluk kontrolü (6 - 10 karakter arası)
+            if(password.length < 6 || password.length > 10) {
+                showToast("Şifre en az 6, en fazla 10 haneli olabilir!", true);
+                return;
+            }
+
+            // 3. KURAL: İki şifre alanı birbiriyle eşleşiyor mu?
+            if(password !== passwordConfirm) {
+                showToast("Şifreler uyuşmuyor! Lütfen kontrol edin.", true);
+                return;
+            }
 
             createUserWithEmailAndPassword(auth, email, password)
                 .then((userCredential) => {
-                    // Kullanıcı profiline görünen adı ekliyoruz
                     updateProfile(userCredential.user, { displayName: username })
                         .then(() => {
-                            toast.innerText = "Hesap başarıyla oluşturuldu! Giriş yapabilirsiniz.";
-                            toast.classList.remove("error");
-                            toast.classList.add("show");
-                            setTimeout(() => {
-                                window.location.href = "login.html";
-                            }, 1500);
+                            showToast("Hesap başarıyla oluşturuldu! Giriş yapabilirsiniz.", false);
+                            setTimeout(() => { window.location.href = "login.html"; }, 1500);
                         });
                 })
                 .catch((error) => {
-                    toast.innerText = "Hata: " + error.message;
-                    toast.classList.add("error", "show");
-                    setTimeout(() => toast.classList.remove("show"), 3000);
+                    showToast("Hata: " + error.message, true);
                 });
         });
+
+        function showToast(text, isError) {
+            toast.innerText = text;
+            if(isError) { toast.classList.add("error"); } else { toast.classList.remove("error"); }
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 2500);
+        }
+    </script>
+
+    <script>
+        function togglePass(id) {
+            const el = document.getElementById(id);
+            if(el.type === "password") { el.type = "text"; } else { el.type = "password"; }
+        }
     </script>
 </body>
 </html>
