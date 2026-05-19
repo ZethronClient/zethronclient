@@ -202,7 +202,6 @@ button{
 .features{
     padding:120px 80px;
     text-align:center;
-    background: #020309;
 }
 
 .features h2{
@@ -226,7 +225,6 @@ button{
     justify-content:center;
     gap:30px;
     flex-wrap:wrap;
-    background: #020309;
 }
 
 .card{
