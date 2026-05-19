@@ -152,16 +152,27 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAuth, createUserWithEmailAndPassword, updateProfile } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        // Realtime Database kütüphanelerini import ettik
+        import { getDatabase, ref, get, set } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
-        const firebaseConfig = { apiKey: "AIzaSyAO5GcRw3enTiLHEF4V39sOEAsD6NAUjdU", authDomain: "zethron.firebaseapp.com", projectId: "zethron", appId: "1:488130546274:web:9fa33404dd7ed562055f3b" };
+        const firebaseConfig = { 
+            apiKey: "AIzaSyAO5GcRw3enTiLHEF4V39sOEAsD6NAUjdU", 
+            authDomain: "zethron.firebaseapp.com", 
+            projectId: "zethron", 
+            appId: "1:488130546274:web:9fa33404dd7ed562055f3b",
+            // Realtime Database URL'sini projenize uygun entegre ettik
+            databaseURL: "https://zethron-default-rtdb.firebaseio.com"
+        };
+
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
+        const db = getDatabase(app); // Veritabanı bağlantısı aktif edildi
         const toast = document.getElementById("toast");
 
-        document.getElementById("register-form").addEventListener("submit", (e) => {
+        document.getElementById("register-form").addEventListener("submit", async (e) => {
             e.preventDefault();
-            const username = document.getElementById("register-username").value;
-            const email = document.getElementById("register-email").value;
+            const username = document.getElementById("register-username").value.trim();
+            const email = document.getElementById("register-email").value.trim();
             const password = document.getElementById("register-password").value;
             const passwordConfirm = document.getElementById("register-password-confirm").value;
 
@@ -183,17 +194,42 @@
                 return;
             }
 
-            createUserWithEmailAndPassword(auth, email, password)
-                .then((userCredential) => {
-                    updateProfile(userCredential.user, { displayName: username })
-                        .then(() => {
-                            showToast("Hesap başarıyla oluşturuldu! Giriş yapabilirsiniz.", false);
-                            setTimeout(() => { window.location.href = "login.html"; }, 1500);
-                        });
-                })
-                .catch((error) => {
-                    showToast("Hata: " + error.message, true);
+            // KULLANICI ADI BENZERSİZLİK KONTROLÜ (Gelişmiş Filtreleme)
+            const usernameRef = ref(db, 'usernames/' + username.toLowerCase());
+            
+            try {
+                // Veritabanında bu ismin küçük harfli varyasyonunu aratıyoruz
+                const snapshot = await get(usernameRef);
+                
+                if (snapshot.exists()) {
+                    // İsim veritabanında mevcutsa kayıt akışını hemen kesiyoruz
+                    showToast("Bu kullanıcı adı zaten başka bir oyuncu tarafından alınmış!", true);
+                    return;
+                }
+
+                // İsim serbestse hesabı oluşturmaya başla
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+
+                // Auth profiline görünen ismi bas
+                await updateProfile(user, { displayName: username });
+
+                // Veritabanına bu ismi kilitliyoruz ki başkası alamasın
+                await set(ref(db, 'usernames/' + username.toLowerCase()), {
+                    uid: user.uid,
+                    actualName: username
                 });
+
+                showToast("Hesap başarıyla oluşturuldu! Giriş yapabilirsiniz.", false);
+                setTimeout(() => { window.location.href = "login.html"; }, 1500);
+
+            } catch (error) {
+                if (error.code === 'auth/email-already-in-use') {
+                    showToast("Bu e-posta adresi zaten kullanımda!", true);
+                } else {
+                    showToast("Sistem Hatası: " + error.message, true);
+                }
+            }
         });
 
         function showToast(text, isError) {
