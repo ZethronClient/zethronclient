@@ -10,84 +10,28 @@
     <style>
         body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #000; font-family: 'Quantico', sans-serif; }
         .split-container { display: flex; width: 100vw; height: 100vh; }
-
-        /* Sol Bölüm: bogog.png Resim Alanı */
-        .split-image-side {
-            flex: 1;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-        }
-        .split-image-side .bg-img {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            object-fit: cover; z-index: 1;
-        }
-        /* Sağ Bölüm */
-        .split-form-side {
-            flex: 1;
-            background: #000000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 60px;
-            position: relative;
-            z-index: 4;
-        }
-
+        .split-image-side { flex: 1; position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; overflow: hidden; }
+        .split-image-side .bg-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+        .split-form-side { flex: 1; background: #000000; display: flex; justify-content: center; align-items: center; padding: 60px; position: relative; z-index: 4; }
         .auth-wrapper { width: 100%; max-width: 420px; }
         .auth-wrapper h2 { font-size: 38px; color: white; margin-bottom: 10px; width: 100%; text-align: left; }
         .auth-wrapper .subtitle { color: #888; margin-bottom: 30px; font-size: 15px; width: 100%; text-align: left; }
-
         .input-group { margin-bottom: 18px; }
         .input-group label { display: block; color: #aaa; font-size: 13px; margin-bottom: 8px; font-weight: bold; }
-        
         .input-wrapper { position: relative; display: flex; align-items: center; }
-        .input-wrapper input {
-            width: 100%; background: #111; border: 1px solid #222; padding: 14px; 
-            padding-right: 50px; border-radius: 8px; color: white; font-size: 15px; 
-            font-family: 'Quantico', sans-serif; transition: 0.3s;
-        }
+        .input-wrapper input { width: 100%; background: #111; border: 1px solid #222; padding: 14px; padding-right: 50px; border-radius: 8px; color: white; font-size: 15px; font-family: 'Quantico', sans-serif; transition: 0.3s; }
         .input-wrapper input:focus { border-color: #3b82f6; box-shadow: 0 0 10px rgba(59, 130, 246, 0.3); outline: none; }
-
-        .toggle-password {
-            position: absolute; right: 15px; background: none; border: none; 
-            color: #666; cursor: pointer; font-size: 18px; padding: 0; margin: 0; 
-            width: auto; height: auto; transition: 0.3s; z-index: 5;
-        }
+        .toggle-password { position: absolute; right: 15px; background: none; border: none; color: #666; cursor: pointer; font-size: 18px; padding: 0; margin: 0; width: auto; height: auto; transition: 0.3s; z-index: 5; }
         .toggle-password:hover { color: #3b82f6; }
-
-        /* Buton Boyutu Üst Metin Genişliği ile Tam Eşitlendi */
-        .submit-btn {
-            width: 100%; background: #0284c7; color: white; border: none; padding: 16px;
-            border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer;
-            transition: 0.3s; font-family: 'Quantico', sans-serif; margin-top: 10px;
-            box-sizing: border-box;
-        }
+        .submit-btn { width: 100%; background: #0284c7; color: white; border: none; padding: 16px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.3s; font-family: 'Quantico', sans-serif; margin-top: 10px; box-sizing: border-box; }
         .submit-btn:hover { background: #3b82f6; box-shadow: 0 0 15px #3b82f6; }
-
         .switch-page { color: #666; margin-top: 25px; text-align: center; font-size: 14px; }
         .switch-page a { color: #3b82f6; text-decoration: none; font-weight: bold; }
-
         .back-home { position: absolute; top: 40px; right: 40px; color: #aaa; text-decoration: none; border: 1px solid #333; padding: 8px 16px; border-radius: 20px; font-size: 13px; }
-        
-        .copyright-text {
-            position: absolute; bottom: 20px; right: 40px; color: #444; 
-            font-size: 13px; letter-spacing: 1px; font-weight: bold; pointer-events: none;
-        }
-
-        .alert-toast {
-            position: fixed; top: -100px; left: 50%; transform: translateX(-50%);
-            background: #10b981; color: white; padding: 15px 40px; border-radius: 30px;
-            font-weight: bold; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 1000;
-        }
+        .copyright-text { position: absolute; bottom: 20px; right: 40px; color: #444; font-size: 13px; letter-spacing: 1px; font-weight: bold; pointer-events: none; }
+        .alert-toast { position: fixed; top: -100px; left: 50%; transform: translateX(-50%); background: #10b981; color: white; padding: 15px 40px; border-radius: 30px; font-weight: bold; box-shadow: 0 10px 30px rgba(0,0,0,0.5); transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 1000; }
         .alert-toast.show { top: 40px; }
         .alert-toast.error { background: #ef4444; }
-
         @media (max-width: 900px) { .split-image-side { display: none; } }
     </style>
 </head>
@@ -144,15 +88,14 @@
                 
                 <p class="switch-page">Zaten üye misiniz? <a href="login.html">Giriş Yap</a></p>
             </div>
-
             <div class="copyright-text">© 2026 Zethron Client</div>
         </div>
     </div>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getAuth, createUserWithEmailAndPassword, updateProfile } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        // Realtime Database kütüphanelerini import ettik
+        // E-posta doğrulama kütüphanesini (sendEmailVerification) ekledik
+        import { getAuth, createUserWithEmailAndPassword, updateProfile, sendEmailVerification, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { getDatabase, ref, get, set } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
         const firebaseConfig = { 
@@ -160,13 +103,12 @@
             authDomain: "zethron.firebaseapp.com", 
             projectId: "zethron", 
             appId: "1:488130546274:web:9fa33404dd7ed562055f3b",
-            // Realtime Database URL'sini projenize uygun entegre ettik
             databaseURL: "https://zethron-default-rtdb.firebaseio.com"
         };
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
-        const db = getDatabase(app); // Veritabanı bağlantısı aktif edildi
+        const db = getDatabase(app);
         const toast = document.getElementById("toast");
 
         document.getElementById("register-form").addEventListener("submit", async (e) => {
@@ -176,52 +118,40 @@
             const password = document.getElementById("register-password").value;
             const passwordConfirm = document.getElementById("register-password-confirm").value;
 
-            // 1. KURAL: Kullanıcı adı uzunluk kontrolü (En az 5 karakter)
-            if(username.length < 5) {
-                showToast("Kullanıcı adı en az 5 haneli olmalıdır!", true);
-                return;
-            }
+            if(username.length < 5) { showToast("Kullanıcı adı en az 5 haneli olmalıdır!", true); return; }
+            if(password.length < 6 || password.length > 10) { showToast("Şifre en az 6, en fazla 10 haneli olabilir!", true); return; }
+            if(password !== passwordConfirm) { showToast("Şifreler uyuşmuyor! Lütfen kontrol edin.", true); return; }
 
-            // 2. KURAL: Şifre uzunluk kontrolü (6 - 10 karakter arası)
-            if(password.length < 6 || password.length > 10) {
-                showToast("Şifre en az 6, en fazla 10 haneli olabilir!", true);
-                return;
-            }
-
-            // 3. KURAL: İki şifre alanı birbiriyle eşleşiyor mu?
-            if(password !== passwordConfirm) {
-                showToast("Şifreler uyuşmuyor! Lütfen kontrol edin.", true);
-                return;
-            }
-
-            // KULLANICI ADI BENZERSİZLİK KONTROLÜ (Gelişmiş Filtreleme)
             const usernameRef = ref(db, 'usernames/' + username.toLowerCase());
             
             try {
-                // Veritabanında bu ismin küçük harfli varyasyonunu aratıyoruz
                 const snapshot = await get(usernameRef);
-                
                 if (snapshot.exists()) {
-                    // İsim veritabanında mevcutsa kayıt akışını hemen kesiyoruz
                     showToast("Bu kullanıcı adı zaten başka bir oyuncu tarafından alınmış!", true);
                     return;
                 }
 
-                // İsim serbestse hesabı oluşturmaya başla
+                // Hesap oluşturuluyor
                 const userCredential = await createUserWithEmailAndPassword(auth, email, password);
                 const user = userCredential.user;
 
-                // Auth profiline görünen ismi bas
+                // İsmini profile işle
                 await updateProfile(user, { displayName: username });
 
-                // Veritabanına bu ismi kilitliyoruz ki başkası alamasın
+                // Veritabanına ismi kilitle
                 await set(ref(db, 'usernames/' + username.toLowerCase()), {
                     uid: user.uid,
                     actualName: username
                 });
 
-                showToast("Hesap başarıyla oluşturuldu! Giriş yapabilirsiniz.", false);
-                setTimeout(() => { window.location.href = "login.html"; }, 1500);
+                // 🔥 DOĞRULAMA MAİLİ GÖNDERME
+                await sendEmailVerification(user);
+
+                // Oturumu hemen kapatıyoruz ki doğrulamadan sisteme sızamasınlar
+                await signOut(auth);
+
+                showToast("Kayıt başarılı! Lütfen mail kutunuza gelen onay linkine tıklayın.", false);
+                setTimeout(() => { window.location.href = "login.html"; }, 3000);
 
             } catch (error) {
                 if (error.code === 'auth/email-already-in-use') {
