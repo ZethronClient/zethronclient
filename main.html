@@ -9,6 +9,100 @@
     <link rel="icon" type="image/png" href="assets/icon.png">
     <style>
         body { background: #020309; font-family: 'Quantico', sans-serif; }
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000; /* Her şeyin üstünde durması için */
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s ease;
+        }
+        .modal-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            background: #050816;
+            border: 2px solid #ef4444;
+            box-shadow: 0 0 30px rgba(239, 68, 68, 0.2);
+            padding: 40px;
+            border-radius: 16px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            font-family: 'Quantico', sans-serif;
+            transform: scale(0.8);
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+
+        .modal-overlay.show .modal-box {
+            transform: scale(1);
+        }
+        
+        .modal-box h3 {
+            color: #ffffff;
+            font-size: 24px;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+        
+        .modal-box p {
+            color: #aaa;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .modal-btn {
+            padding: 12px 28px;
+            font-size: 14px;
+            font-weight: bold;
+            font-family: 'Quantico', sans-serif;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 140px;
+            height: auto;
+            margin: 0;
+        }
+
+        .modal-btn.confirm {
+            background: #ef4444;
+            color: white;
+            border: none;
+        }
+
+        .modal-btn.confirm:hover {
+            background: #b91c1c;
+            box-shadow: 0 0 15px #ef4444;
+        }
+
+        .modal-btn.cancel {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #333;
+        }
+
+        .modal-btn.cancel:hover {
+            border-color: #fff;
+            background: rgba(255, 255, 255, 0.05);
+        }
     </style>
 </head>
 <body>
@@ -29,6 +123,17 @@
         </nav>
     </header>
 
+    <div id="logout-modal" class="modal-overlay">
+    <div class="modal-box">
+        <h3>OTURUMU KAPAT</h3>
+        <p>Hesabınızdan çıkış yapmak istediğinize emin misiniz? Launcher bağlantınız kesilecektir.</p>
+        <div class="modal-buttons">
+            <button id="confirm-logout-btn" class="modal-btn confirm">EVET, ÇIK</button>
+            <button id="cancel-logout-btn" class="modal-btn cancel">İPTAL ET</button>
+        </div>
+    </div>
+    </div>
+    
     <div class="dashboard-container">
         <div class="profile-card">
             <div class="profile-header">
